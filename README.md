@@ -20,7 +20,7 @@ File gốc của học sinh nằm ở:
    python3 ~/workspace/github-repos/push_speaking.py
    ```
 
-   Mỗi lô push cần cô bấm duyệt 1 thẻ phê duyệt. Script ghi sync record ở file kề bên thư mục:
+   Mỗi lô push cần cô bấm duyệt 1 thẻ phê duyệt (GitHub connector không có preapproval gom thẻ). Giới hạn thực tế của kênh push: file đơn > ~5 MB/lô bị HTTP 413 — 2 file `YenNhi_SPEAKING.html` (12,0 MB) và `ThuyHien_SPEAKING.html` (11,3 MB) đã thử push riêng từng file vẫn 413 (11/12/2026), cần upload qua giao diện web GitHub (Add file → Upload files). Khi chạy script mà muốn bỏ qua file quá lớn, dùng biến môi trường: `SPEAKING_EXCLUDE=YenNhi_SPEAKING.html,ThuyHien_SPEAKING.html python3 ~/workspace/github-repos/push_speaking.py`. Script ghi sync record ở file kề bên thư mục:
    `~/workspace/github-repos/SPEAKING-ON-TAP.muse-github-snapshot-sync.json`
    Lưu ý: nếu sửa nội dung 1 file đã push rồi, script sẽ bỏ qua vì file đã có trong sync record — khi đó xóa entry chứa file đó khỏi sync record (hoặc sửa script) rồi chạy lại. KHÔNG push từ thư mục staging chỉ chứa 1 phần file; luôn push từ thư mục repo đầy đủ này.
 3. Sau khi push, kiểm tra TẤT CẢ file trên Pages đều trả 200 (không chỉ file mới):
